@@ -39,7 +39,7 @@ export const features: Feature[] = [
   {
     id: "payments",
     icon: "payments",
-    title: "Payments and balances",
+    title: "Payments and money owed",
     summary: "Customers pay in parts and in different ways, and the app works out what is paid and what remains.",
     points: [
       "Several payments per invoice: cash, bank transfer, e-wallet or other. The list can be edited.",
@@ -243,7 +243,7 @@ export const audiences = [
     body: "Sees everything and decides everything.",
     points: [
       "Prices, items, settings and the invoice template",
-      "Financial reports, balances and expenses",
+      "Financial reports, money owed and expenses",
       "Adding employees and setting their permissions and language",
       "Reversing payments and restoring backups with their own PIN",
     ],

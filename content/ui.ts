@@ -54,7 +54,7 @@ const ar = {
     invoiceAlt: "مثال فاتورة PDF من تسيير: الأصناف والخدمات والإجمالي والمدفوع والمتبقي",
   },
   how: { title: "أربع خطوات من الاستلام إلى التسليم" },
-  screens: { title: "شاشات واضحة، بالعربية من أولها", aria: "شاشات التطبيق" },
+  screens: { title: "شاشات واضحة، بالعربية من أولها", aria: "شاشات التطبيق", prev: "الشاشة السابقة", next: "الشاشة التالية", of: "من" },
   privacyBand: {
     tag: "الخصوصية",
     title: "بياناتك ملكك، ومحفوظة على جوالك",
@@ -84,7 +84,7 @@ const ar = {
   featuresPage: {
     metaTitle: "المميزات",
     metaDescription:
-      "مميزات تسيير بالتفصيل: الطلبات ومواقع الحفظ، فواتير PDF على واتساب، الخصم والزيادة، الدفعات والذمم، المصروفات، التقارير، الموظفون والبصمة، العربية والإنجليزية، التذكيرات، النسخ الاحتياطي.",
+      "مميزات تسيير بالتفصيل: الطلبات ومواقع الحفظ، فواتير PDF على واتساب، الخصم والزيادة، الدفعات والديون، المصروفات، التقارير، الموظفون والبصمة، العربية والإنجليزية، التذكيرات، النسخ الاحتياطي.",
     tag: "المميزات",
     title: "كل ما في تسيير، بالتفصيل",
     lead: "من استلام الملابس إلى تسليمها، ومن أول دفعة إلى تقرير آخر الشهر. كل ميزة هنا موجودة في الإصدار الحالي",
@@ -243,7 +243,7 @@ const en: Ui = {
     invoiceAlt: "A sample Tasyeer PDF invoice in Arabic: items, services, total, paid and remaining",
   },
   how: { title: "Four steps from drop-off to pick-up" },
-  screens: { title: "Clear screens, in Arabic or English", aria: "App screens" },
+  screens: { title: "Clear screens, in Arabic or English", aria: "App screens", prev: "Previous screen", next: "Next screen", of: "of" },
   privacyBand: {
     tag: "Privacy",
     title: "Your data is yours, stored on your phone",

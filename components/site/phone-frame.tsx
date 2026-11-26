@@ -31,7 +31,7 @@ export function PhoneFrame({
     >
       <div className="relative overflow-hidden rounded-[2.2rem] bg-background">
         {/* Status strip with the camera punch-hole. */}
-        <div aria-hidden className="relative flex h-7 items-center justify-center bg-[#f6f1e7] dark:bg-[#121a19]">
+        <div aria-hidden className="relative flex h-7 items-center justify-center bg-[#f7f9f6] dark:bg-[#121a19]">
           <span className="size-2.5 rounded-full bg-[#1b2624]" />
         </div>
         <ScreenImage src={screen.src} alt={screen.alt} priority={priority} className={screen.darkSrc ? "dark:hidden" : undefined} />

@@ -8,7 +8,7 @@ export const site = {
   name: "Tasyeer",
   tagline: "Simpler management, every day",
   description:
-    "A laundry management app for small laundries in Yemen and Saudi Arabia: orders, items and storage locations, PDF invoices, payments and balances, expenses and reports. In Arabic or English, it works without internet and your data stays on your phone.",
+    "A laundry management app for small laundries in Yemen and Saudi Arabia: orders, items and storage locations, PDF invoices, payments and money owed, expenses and reports. In Arabic or English, it works without internet and your data stays on your phone.",
   locale: "en",
   playStatus: "Available on Google Play",
 } as const;

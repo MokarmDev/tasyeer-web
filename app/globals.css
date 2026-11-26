@@ -6,7 +6,8 @@
 
 /*
  * Tokens mirror the app (tasyeer-app/lib/config/theme, docs/design-system.md).
- * Depth comes from cream page vs white card, not from shadows.
+ * Depth comes from the off-white page (with the app's mint and warm glows,
+ * D-109) vs white cards, not from shadows.
  */
 @theme inline {
   --color-background: var(--background);
@@ -54,7 +55,7 @@
 :root {
   --radius: 12px;
 
-  --background: #f6f1e7;
+  --background: #f7f9f6;
   --foreground: #263936;
   --card: #ffffff;
   --card-foreground: #263936;
@@ -68,21 +69,24 @@
   --secondary-container: #dcebe2;
   --support: #527e72;
   --sage: #a7c9b5;
-  --muted: #ece5d6;
+  --muted: #ebf0ec;
   --muted-foreground: #4c5c59;
   --accent: #dcebe2;
   --accent-foreground: #164e49;
   --destructive: #b3261e;
-  --border: #ddd6c8;
+  --border: #d4dfdc;
   --outline: #7a8784;
   --input: #7a8784;
   --ring: #164e49;
 
   --success: #2e7d4f;
   --info: #2c6694;
-  --warning: #9a5b00;
+  --warning: #8f5a3c;
   --error: #b3261e;
   --whatsapp: #128c4b;
+
+  --glow: rgb(167 201 181 / 0.45);
+  --warm-glow: rgb(234 223 203 / 0.5);
 
   color-scheme: light;
 }
@@ -114,9 +118,12 @@
 
   --success: #86d3a3;
   --info: #93c5ec;
-  --warning: #f0b860;
+  --warning: #e0b48a;
   --error: #f2b8b5;
   --whatsapp: #128c4b;
+
+  --glow: rgb(167 201 181 / 0.08);
+  --warm-glow: rgb(82 126 114 / 0.05);
 
   color-scheme: dark;
 }
@@ -127,7 +134,7 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     scrollbar-color: var(--outline) transparent;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -137,6 +144,17 @@
     line-height: 1.7;
     overflow-x: clip;
     font-feature-settings: "kern";
+    /* BrandBackground (app D-109): a mint glow at the top end and a warm one
+       at the start side; both follow the text direction. */
+    background-image:
+      radial-gradient(ellipse 110% 80% at 0% 0%, var(--glow), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 100% 68%, var(--warm-glow), transparent 70%);
+    background-attachment: fixed;
+  }
+  [dir="ltr"] body {
+    background-image:
+      radial-gradient(ellipse 110% 80% at 100% 0%, var(--glow), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 0% 68%, var(--warm-glow), transparent 70%);
   }
   h1,
   h2,

@@ -41,18 +41,19 @@ export function Header({ locale }: { locale: Locale }) {
   const terms = localePath(locale, "/terms/");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-3 sm:pt-3">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         {ui.skipToContent}
       </a>
-      <div className="container-page flex h-16 items-center gap-4">
+      {/* A floating bar, like the app's cards: white, hairline border, soft blur. */}
+      <div className="mx-auto flex h-16 max-w-[73rem] items-center gap-3 rounded-2xl border border-border bg-card/85 ps-4 pe-2 shadow-[0_8px_24px_-16px_rgb(22_78_73/0.35)] backdrop-blur-md supports-[backdrop-filter]:bg-card/70 dark:shadow-none">
         <Logo locale={locale} className="h-9" />
 
-        <nav aria-label={ui.mainNav} className="ms-6 hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label={ui.mainNav} className="ms-4 hidden lg:block">
+          <ul className="flex items-center gap-1 rounded-xl bg-muted/70 p-1">
             {nav.map((item) => {
               const active = isActive(pathname, item.href, home);
               return (
@@ -61,8 +62,8 @@ export function Header({ locale }: { locale: Locale }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative rounded-md px-3 py-2 text-[0.95rem] text-muted-foreground transition-colors hover:text-foreground",
-                      active && "font-medium text-foreground after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-primary",
+                      "flex h-10 items-center rounded-lg px-4 text-[0.95rem] font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground",
+                      active && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
                     )}
                   >
                     {item.label}
@@ -105,7 +106,7 @@ export function Header({ locale }: { locale: Locale }) {
                           aria-current={active ? "page" : undefined}
                           className={cn(
                             "flex min-h-12 items-center rounded-lg px-3 text-lg transition-colors hover:bg-accent",
-                            active && "bg-accent font-medium text-accent-foreground",
+                            active && "bg-primary font-medium text-primary-foreground hover:bg-primary",
                           )}
                         >
                           {item.label}

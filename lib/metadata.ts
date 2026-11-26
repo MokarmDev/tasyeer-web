@@ -40,7 +40,7 @@ export function rootMetadata(locale: Locale): Metadata {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F1E7" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F9F6" },
     { media: "(prefers-color-scheme: dark)", color: "#121A19" },
   ],
 };
