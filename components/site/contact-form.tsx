@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck, LoaderCircle, Send, TriangleAlert } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -11,31 +11,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { site } from "@/content/site";
+import { getContent, type Content } from "@/content";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const topics = ["سؤال", "مشكلة في التطبيق", "اقتراح"] as const;
+const topics = ["question", "bug", "idea"] as const;
 
-const schema = z.object({
-  name: z.string().trim().min(2, "اكتب اسمك (حرفان على الأقل).").max(80, "الاسم طويل جدًا."),
-  contact: z
-    .string()
-    .trim()
-    .min(1, "اكتب رقم واتساب أو بريدًا إلكترونيًا لنرد عليك.")
-    .refine(
-      (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^\+?[0-9\s-]{7,16}$/.test(v),
-      "اكتب رقمًا صحيحًا (مثل 967700000000) أو بريدًا إلكترونيًا صحيحًا.",
-    ),
-  topic: z.enum(topics),
-  message: z.string().trim().min(10, "اكتب رسالتك (10 أحرف على الأقل).").max(2000, "الرسالة أطول من 2000 حرف."),
-  // Honeypot: real people never see or fill it.
-  _gotcha: z.string().max(0).optional(),
-});
+function makeSchema(t: Content["ui"]["form"]) {
+  return z.object({
+    name: z.string().trim().min(2, t.nameMin).max(80, t.nameMax),
+    contact: z
+      .string()
+      .trim()
+      .min(1, t.contactMin)
+      .refine((v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^\+?[0-9\s-]{7,16}$/.test(v), t.contactInvalid),
+    topic: z.enum(topics),
+    message: z.string().trim().min(10, t.messageMin).max(2000, t.messageMax),
+    // Honeypot: real people never see or fill it.
+    _gotcha: z.string().max(0).optional(),
+  });
+}
 
-type Values = z.infer<typeof schema>;
+type Values = z.infer<ReturnType<typeof makeSchema>>;
 type Status = "idle" | "sent" | "error";
 
-export function ContactForm() {
+export function ContactForm({ locale }: { locale: Locale }) {
+  const { site, ui } = getContent(locale);
+  const t = ui.form;
+  const schema = useMemo(() => makeSchema(t), [t]);
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errorText, setErrorText] = useState("");
@@ -48,14 +51,14 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", contact: "", topic: "سؤال", message: "", _gotcha: "" },
+    defaultValues: { name: "", contact: "", topic: "question", message: "", _gotcha: "" },
   });
   const topic = watch("topic");
 
   async function onSubmit(values: Values) {
     setStatus("idle");
     if (!site.formEndpoint) {
-      setErrorText("النموذج غير مفعّل بعد. راسلنا على واتساب أو البريد حتى يُفعّل.");
+      setErrorText(t.disabled);
       setStatus("error");
       return;
     }
@@ -63,14 +66,20 @@ export function ContactForm() {
       const res = await fetch(site.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...values, _subject: `تسيير: ${values.topic}` }),
+        // The support inbox reads Arabic: the topic is sent by its Arabic label.
+        body: JSON.stringify({
+          ...values,
+          topic: getContent("ar").ui.form.topics[values.topic],
+          language: locale,
+          _subject: `تسيير: ${getContent("ar").ui.form.topics[values.topic]}`,
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
-      toast.success("وصلت رسالتك، وسنرد عليك قريبًا.");
+      toast.success(t.sentToast);
       reset();
     } catch {
-      setErrorText("لم تُرسل الرسالة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى، أو راسلنا على واتساب.");
+      setErrorText(t.failed);
       setStatus("error");
     }
   }
@@ -80,11 +89,11 @@ export function ContactForm() {
       <div role="status" className="flex flex-col items-start gap-4 rounded-xl border bg-card p-6 md:p-8">
         <CircleCheck className="size-10 text-success" aria-hidden />
         <div>
-          <h3 className="text-xl font-bold">شكرًا، وصلت رسالتك</h3>
-          <p className="mt-1 text-muted-foreground">سنرد عليك على الرقم أو البريد الذي كتبته.</p>
+          <h3 className="text-xl font-bold">{t.sentTitle}</h3>
+          <p className="mt-1 text-muted-foreground">{t.sentBody}</p>
         </div>
         <Button variant="outline" onClick={() => setStatus("idle")}>
-          إرسال رسالة أخرى
+          {t.another}
         </Button>
       </div>
     );
@@ -101,12 +110,12 @@ export function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5 rounded-xl border bg-card p-6 md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor={`${uid}-name`}>الاسم</Label>
+          <Label htmlFor={`${uid}-name`}>{t.name}</Label>
           <Input {...field("name")} {...register("name")} autoComplete="name" className={fieldClass} />
           <FieldError id={`${uid}-name-error`} message={errors.name?.message} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor={`${uid}-contact`}>رقم واتساب أو البريد</Label>
+          <Label htmlFor={`${uid}-contact`}>{t.contact}</Label>
           <Input
             {...field("contact")}
             {...register("contact")}
@@ -114,45 +123,48 @@ export function ContactForm() {
             spellCheck={false}
             autoComplete="email"
             placeholder="967700000000"
-            className={cn(fieldClass, "text-end placeholder:text-end")}
+            className={cn(fieldClass, locale === "ar" && "text-end placeholder:text-end")}
           />
           <FieldError id={`${uid}-contact-error`} message={errors.contact?.message} />
         </div>
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="mb-2 text-sm font-medium">نوع الرسالة</legend>
+        <legend className="mb-2 text-sm font-medium">{t.topic}</legend>
         <div className="flex flex-wrap gap-2">
-          {topics.map((t) => (
+          {topics.map((id) => {
+            const label = t.topics[id];
+            return (
             <label
-              key={t}
+              key={id}
               className={cn(
                 "inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-[0.95rem] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
-                topic === t ? "border-primary bg-secondary-container text-primary" : "bg-background hover:border-primary/40",
+                topic === id ? "border-primary bg-secondary-container text-primary" : "bg-background hover:border-primary/40",
               )}
             >
               <input
                 type="radio"
-                value={t}
-                checked={topic === t}
-                onChange={() => setValue("topic", t)}
+                value={id}
+                checked={topic === id}
+                onChange={() => setValue("topic", id)}
                 name="topic"
                 className="sr-only"
               />
-              {t}
+              {label}
             </label>
-          ))}
+            );
+          })}
         </div>
       </fieldset>
 
       <div className="space-y-2">
-        <Label htmlFor={`${uid}-message`}>رسالتك</Label>
+        <Label htmlFor={`${uid}-message`}>{t.message}</Label>
         <Textarea
           {...field("message")}
           {...register("message")}
           rows={5}
           className="min-h-32 bg-background text-base md:text-base"
-          placeholder="مثلًا: حاولت مشاركة الفاتورة فظهرت رسالة…"
+          placeholder={t.messagePlaceholder}
           autoComplete="off"
         />
         <FieldError id={`${uid}-message-error`} message={errors.message?.message} />
@@ -160,7 +172,7 @@ export function ContactForm() {
 
       <div aria-hidden className="sr-only">
         <label>
-          اترك هذا الحقل فارغًا
+          {t.honeypot}
           <input tabIndex={-1} autoComplete="off" {...register("_gotcha")} />
         </label>
       </div>
@@ -174,15 +186,15 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
-          تُرسل رسالتك عبر Formspree إلى بريد الدعم. لا تكتب رموز PIN أو بيانات زبائنك.
+          {t.via}
         </p>
         <Button type="submit" size="lg" disabled={isSubmitting} className="shrink-0">
           {isSubmitting ? (
             <LoaderCircle className="animate-spin" data-icon="inline-start" aria-hidden />
           ) : (
-            <Send className="-scale-x-100" data-icon="inline-start" aria-hidden />
+            <Send className="rtl:-scale-x-100" data-icon="inline-start" aria-hidden />
           )}
-          {isSubmitting ? "جارٍ الإرسال…" : "أرسل الرسالة"}
+          {isSubmitting ? t.sending : t.send}
         </Button>
       </div>
     </form>

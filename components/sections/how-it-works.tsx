@@ -1,12 +1,14 @@
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
-import { steps } from "@/content/features";
+import { getContent } from "@/content";
+import type { Locale } from "@/lib/i18n";
 
-export function HowItWorks() {
+export function HowItWorks({ locale }: { locale: Locale }) {
+  const { steps, ui } = getContent(locale);
   return (
     <section aria-labelledby="how-title" className="border-y bg-card py-14 md:py-20">
       <div className="container-page">
-        <SectionHeading id="how-title" title="أربع خطوات من الاستلام إلى التسليم" />
+        <SectionHeading id="how-title" title={ui.how.title} />
         <Reveal className="relative mt-12">
           {/* The thread joining the steps. */}
           <span aria-hidden className="absolute inset-x-6 top-6 hidden h-px bg-border md:block" />

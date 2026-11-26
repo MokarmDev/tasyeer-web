@@ -14,7 +14,8 @@ export const site = {
     "تطبيق عربي لإدارة المغاسل الصغيرة في اليمن والسعودية: الطلبات والقطع ومواقع الحفظ، الفواتير PDF، الدفعات والذمم، المصروفات والتقارير. يعمل بدون إنترنت وبياناتك على جوالك.",
   url: SITE_URL.replace(/\/$/, ""),
   locale: "ar",
-  playStatus: "قريبًا على Google Play",
+  playStatus: "متوفر على Google Play",
+  playStore: "https://play.google.com/store/apps/details?id=com.tasyeer.laundry",
   whatsapp: {
     number: WHATSAPP,
     href: `https://wa.me/${WHATSAPP}`,
@@ -36,7 +37,7 @@ export const site = {
     form: !FORMSPREE,
   },
   // Dates shown on the legal pages (ISO, Gregorian).
-  privacyUpdated: "2026-10-30",
+  privacyUpdated: "2026-11-26",
   termsUpdated: "2026-10-30",
 } as const;
 

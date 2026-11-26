@@ -1,74 +1,18 @@
-// App sections are generated from tasyeer-app/assets/translations/ar.json
-// (privacy_*), the in-app «خصوصية بياناتك» page, which documents the code:
-// local database only, no analytics, salted PIN hashes, lockout after 5 tries,
-// network only for the owner's own Google Drive backup, unencrypted backups.
+// App sections live in privacy-app.ts, generated from
+// tasyeer-app/assets/translations/ar.json (privacy_*), the in-app «خصوصية بياناتك»
+// page, which documents the code: local database only, no analytics, salted PIN
+// hashes, lockout after 5 tries, network only for the owner's own Google Drive
+// backup, unencrypted backups.
 
-export type PrivacyIcon = "smartphone" | "eyeOff" | "shield" | "share" | "lightbulb" | "bell" | "globe";
+import type { PrivacySection } from "./types";
 
-export type PrivacySection = { id: string; icon: PrivacyIcon; title: string; points: string[] };
+export { appPrivacySections, privacyIntro } from "./privacy-app";
+export type { PrivacyIcon, PrivacySection } from "./types";
 
-export const privacyIntro = {
-  title: "خصوصية بياناتك",
-  headline: "بياناتك ملكك، ومحفوظة على جوالك",
-  intro: "صُمم تسيير ليعمل بدون إنترنت. كل ما تسجله يبقى على هذا الجهاز ولا يُرسل إلينا.",
-};
-
-export const appPrivacySections: PrivacySection[] = [
-  {
-    id: "where",
-    icon: "smartphone",
-    title: "أين تُحفظ بياناتك؟",
-    points: [
-      "الطلبات والعملاء والفواتير والدفعات والمصروفات والإعدادات محفوظة في قاعدة بيانات داخل جوالك فقط.",
-      "التطبيق لا يحتاج حسابًا ولا خادمًا عندنا، ويعمل بالكامل بدون إنترنت.",
-      "التطبيق لا يسمح لنسخ Google الاحتياطية التلقائية في أندرويد بأخذ بياناته؛ لا تخرج إلا عندما تقرر أنت.",
-    ],
-  },
-  {
-    id: "who",
-    icon: "eyeOff",
-    title: "من يستطيع رؤيتها؟",
-    points: [
-      "المطور لا يستطيع الوصول إلى بياناتك، لأنها لا تُرسل إليه ولا إلى أي جهة أخرى.",
-      "لا يجمع التطبيق أي إحصاءات أو تتبّع لطريقة استخدامك.",
-      "داخل التطبيق يرى كل موظف ما سمح له به المالك فقط.",
-    ],
-  },
-  {
-    id: "protect",
-    icon: "shield",
-    title: "كيف يحميها التطبيق؟",
-    points: [
-      "الدخول برمز PIN لكل مستخدم، والرموز تُحفظ بشكل مشفّر لا يمكن معرفة الرمز منه.",
-      "بعد 5 محاولات خاطئة يتوقف الدخول 30 ثانية.",
-      "العمليات الحساسة (إلغاء طلب، عكس دفعة أو مصروف، استعادة نسخة) تحتاج رمز PIN المالك.",
-      "لا يمكن حذف دفعة أو مصروف بصمت؛ تُعكس مع ذكر السبب ويبقى السجل.",
-    ],
-  },
-  {
-    id: "leave",
-    icon: "share",
-    title: "متى تخرج البيانات من جوالك؟ فقط بقرارك",
-    points: [
-      "عندما تشارك فاتورة PDF مع زبون.",
-      "عندما تصدّر أو تشارك ملف نسخة احتياطية.",
-      "عندما تربط حساب Google وترفع النسخ إلى Google Drive، فتُحفظ في حسابك أنت ولا نصل إليها.",
-      "عند نقل بياناتك إلى جوال جديد بالكابل أو بالنقل المباشر بين الجوالين، قد ينقل أندرويد بيانات التطبيق معها إلى جوالك الجديد.",
-    ],
-  },
-  {
-    id: "tips",
-    icon: "lightbulb",
-    title: "لحماية أكبر",
-    points: [
-      "ضع قفلًا لشاشة الجوال نفسه، فمن يفتح جوالك يستطيع الوصول إلى ملفاته.",
-      "ملفات النسخ الاحتياطي غير مشفّرة؛ احفظها في مكان آمن ولا ترسلها إلا لمن تثق به.",
-      "لا تشارك رمز PIN، وغيّره إذا شككت أن أحدًا عرفه.",
-    ],
-  },
-];
-
-/** Added for the website, consistent with the PRD (§12, §13, §15) and the app code. */
+/**
+ * Added for the website, consistent with the PRD (§12, §13, §15), DECISIONS
+ * (D-102, D-107) and the app code (T-062 WhatsApp send, T-070 in-app updates).
+ */
 export const extraPrivacySections: PrivacySection[] = [
   {
     id: "drive",
@@ -78,6 +22,25 @@ export const extraPrivacySections: PrivacySection[] = [
       "التطبيق يعمل كاملًا بدون ربط حساب Google.",
       "الإنترنت يُستخدم فقط لتفويض حساب Google ورفع النسخ الاحتياطية إلى Drive الخاص بك، عندما تفعّل ذلك.",
       "ملف النسخة المرفوع غير مشفّر، ويُحفظ في حسابك أنت. احمِ حساب Google بكلمة مرور قوية.",
+    ],
+  },
+  {
+    id: "fingerprint",
+    icon: "fingerprint",
+    title: "الدخول بالبصمة",
+    points: [
+      "البصمة يتحقق منها نظام الجوال نفسه. التطبيق لا يحفظ بصمتك ولا يراها، ويعرف فقط أن التحقق نجح.",
+      "أي بصمة محفوظة في الجوال تفتح حساب المستخدم الذي فعّلها، فلا تفعّلها إلا إذا كانت كل البصمات المحفوظة لك.",
+      "تغيير رمز PIN يوقف الدخول بالبصمة، والعمليات التي تحتاج رمز المالك تبقى بالرمز.",
+    ],
+  },
+  {
+    id: "whatsapp",
+    icon: "share",
+    title: "إرسال الفاتورة على واتساب وتحديث التطبيق",
+    points: [
+      "زر واتساب في تفاصيل الطلب يسلّم ملف الفاتورة ورقم الزبون لتطبيق واتساب على جوالك، وواتساب هو من يرسلها. التطبيق نفسه لا يستخدم الإنترنت لذلك، ولا يبقى ملف الفاتورة على الجوال بعد المشاركة.",
+      "التحقق من وجود تحديث يتم عبر تطبيق Google Play على جوالك، ولا تُرسل فيه أي بيانات من مغسلتك.",
     ],
   },
   {

@@ -3,47 +3,46 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/site/reveal";
 import { PageHero } from "@/components/site/section-heading";
-import { guideIntro, guideTopics } from "@/content/guide";
+import { getContent } from "@/content";
+import { localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "دليل الاستخدام",
-  description:
-    "دليل استخدام تسيير خطوة بخطوة: تجهيز المغسلة، تسجيل أول طلب، الدفع والفواتير، المصروفات، التقارير، الموظفون، والنسخ الاحتياطي.",
-  path: "/guide/",
-});
+export function guideMetadata(locale: Locale) {
+  const { ui } = getContent(locale);
+  return pageMetadata({
+    locale,
+    title: ui.guidePage.metaTitle,
+    description: ui.guidePage.metaDescription,
+    path: "/guide/",
+  });
+}
 
 /** The first day with the app, in the order an owner meets it. */
-const quickPath = [
-  { id: "start", label: "الإعداد الأول" },
-  { id: "order", label: "أول طلب" },
-  { id: "pay", label: "الدفعة والفاتورة" },
-  { id: "follow", label: "المتابعة والتسليم" },
-  { id: "backup", label: "النسخ الاحتياطي" },
-];
+const quickPath = ["start", "order", "pay", "follow", "backup"] as const;
 
-export default function GuidePage() {
+export function GuidePage({ locale }: { locale: Locale }) {
+  const { guideIntro, guideTopics, ui } = getContent(locale);
+  const t = ui.guidePage;
+
   return (
     <>
-      <PageHero
-        tag={guideIntro.title}
-        title={guideIntro.headline}
-        lead="الشرح نفسه الموجود داخل التطبيق، مرتبًا بالترتيب الذي ستحتاجه. ابدأ بالمسار السريع إذا كانت هذه أول مرة."
-      >
-        <nav aria-label="المسار السريع" className="mt-8">
+      <PageHero tag={guideIntro.title} title={guideIntro.headline} lead={t.lead}>
+        <nav aria-label={t.quickPathAria} className="mt-8">
           <ol className="flex flex-wrap items-center gap-2">
-            {quickPath.map((step, i) => (
-              <li key={step.id} className="flex items-center gap-2">
+            {quickPath.map((id, i) => (
+              <li key={id} className="flex items-center gap-2">
                 <a
-                  href={`#${step.id}`}
+                  href={`#${id}`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-card ps-2 pe-4 text-[0.95rem] transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   <span className="ltr-iso grid size-7 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                     {i + 1}
                   </span>
-                  {step.label}
+                  {t.quickPath[id]}
                 </a>
-                {i < quickPath.length - 1 && <ArrowLeft className="size-4 text-muted-foreground" aria-hidden />}
+                {i < quickPath.length - 1 && (
+                  <ArrowLeft className="size-4 text-muted-foreground ltr:-scale-x-100" aria-hidden />
+                )}
               </li>
             ))}
           </ol>
@@ -51,17 +50,17 @@ export default function GuidePage() {
       </PageHero>
 
       <div className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-[16rem_1fr] lg:gap-16">
-        <nav aria-label="محتويات الدليل" className="hidden lg:block">
+        <nav aria-label={t.tocAria} className="hidden lg:block">
           <div className="sticky top-24">
-            <h2 className="text-sm font-medium text-muted-foreground">المحتويات</h2>
+            <h2 className="text-sm font-medium text-muted-foreground">{t.toc}</h2>
             <ol className="mt-3 space-y-1 border-s">
-              {guideTopics.map((t) => (
-                <li key={t.id}>
+              {guideTopics.map((topic) => (
+                <li key={topic.id}>
                   <a
-                    href={`#${t.id}`}
+                    href={`#${topic.id}`}
                     className="-ms-px block border-s-2 border-transparent py-1.5 ps-4 text-[0.95rem] text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
                   >
-                    {t.title}
+                    {topic.title}
                   </a>
                 </li>
               ))}
@@ -96,11 +95,11 @@ export default function GuidePage() {
                 </ol>
                 {topic.id === "backup" && (
                   <Link
-                    href="/privacy/"
+                    href={localePath(locale, "/privacy/")}
                     className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline-offset-8 hover:underline"
                   >
-                    اقرأ كيف نحمي بياناتك
-                    <ArrowLeft className="size-4" aria-hidden />
+                    {t.privacyLink}
+                    <ArrowLeft className="size-4 ltr:-scale-x-100" aria-hidden />
                   </Link>
                 )}
               </section>

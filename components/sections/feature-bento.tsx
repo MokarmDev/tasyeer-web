@@ -7,7 +7,9 @@ import { RevealGroup, RevealItem } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Tag } from "@/components/site/tag";
 import { Button } from "@/components/ui/button";
-import { featureById, type Feature } from "@/content/features";
+import { getContent } from "@/content";
+import type { Feature } from "@/content/types";
+import { localePath, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 function Tile({ feature, className, children }: { feature: Feature; className?: string; children?: React.ReactNode }) {
@@ -23,20 +25,22 @@ function Tile({ feature, className, children }: { feature: Feature; className?: 
   );
 }
 
-export function FeatureBento() {
+export function FeatureBento({ locale }: { locale: Locale }) {
+  const { featureById, ui } = getContent(locale);
+  const t = ui.bento;
   return (
     <section aria-labelledby="features-title" className="container-page py-14 md:py-20">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SectionHeading
           id="features-title"
-          tag="المميزات"
-          title="كل ما تحتاجه المغسلة، ولا شيء زائد"
-          lead="مبني لتدفق العمل الحقيقي: استلام، حفظ، غسيل وكوي، دفع، تسليم."
+          tag={t.tag}
+          title={t.title}
+          lead={t.lead}
         />
         <Button asChild variant="outline" className="self-start bg-transparent md:self-auto">
-          <Link href="/features/">
-            كل المميزات
-            <ArrowLeft data-icon="inline-end" />
+          <Link href={localePath(locale, "/features/")}>
+            {t.all}
+            <ArrowLeft data-icon="inline-end" className="ltr:-scale-x-100" />
           </Link>
         </Button>
       </div>
@@ -44,14 +48,14 @@ export function FeatureBento() {
       <RevealGroup className="mt-10 grid gap-4 md:grid-cols-6">
         <Tile feature={featureById("orders")} className="md:col-span-4 md:row-span-2">
           <div className="mt-5 flex flex-wrap gap-2">
-            <Tag>رف ٢</Tag>
-            <Tag>كيس ١٥</Tag>
-            <Tag>علاقة ٤</Tag>
+            {ui.storageTags.map((tag) => (
+              <Tag key={tag}>{tag}</Tag>
+            ))}
           </div>
           <div className="relative mt-6 -mb-6 h-56 overflow-hidden rounded-t-xl border border-b-0 bg-background md:h-72">
             <Image
               src="/screens/new-order-items.webp"
-              alt="شاشة إضافة الأصناف: الكمية والخدمة وموقع البند وتتبع القطع"
+              alt={t.orderAlt}
               width={720}
               height={1493}
               sizes="(min-width: 768px) 420px, 90vw"
@@ -64,7 +68,7 @@ export function FeatureBento() {
           <div className="relative mt-6 -mb-6 h-56 overflow-hidden rounded-t-lg border border-b-0 bg-white md:h-auto md:flex-1">
             <Image
               src="/screens/invoice-pdf.webp"
-              alt="مثال فاتورة PDF من تسيير: الأصناف والخدمات والإجمالي والمدفوع والمتبقي"
+              alt={t.invoiceAlt}
               width={800}
               height={1131}
               sizes="(min-width: 768px) 300px, 90vw"
@@ -76,8 +80,9 @@ export function FeatureBento() {
         <Tile feature={featureById("payments")} className="md:col-span-2" />
         <Tile feature={featureById("reports")} className="md:col-span-2" />
         <Tile feature={featureById("staff")} className="md:col-span-2" />
-        <Tile feature={featureById("notify")} className="md:col-span-3" />
-        <Tile feature={featureById("backup")} className="md:col-span-3" />
+        <Tile feature={featureById("language")} className="md:col-span-2" />
+        <Tile feature={featureById("notify")} className="md:col-span-2" />
+        <Tile feature={featureById("backup")} className="md:col-span-2" />
       </RevealGroup>
     </section>
   );

@@ -3,15 +3,17 @@
 import { motion } from "motion/react";
 
 import { WhatsAppIcon } from "@/components/site/icons";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
+import type { Locale } from "@/lib/i18n";
 
-export function WhatsAppFab() {
+export function WhatsAppFab({ locale }: { locale: Locale }) {
+  const { site, ui } = getContent(locale);
   return (
     <motion.a
       href={site.whatsapp.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="راسلنا على واتساب (يفتح في نافذة جديدة)"
+      aria-label={ui.whatsappFab}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.8, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}

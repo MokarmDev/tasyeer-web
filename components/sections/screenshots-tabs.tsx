@@ -6,11 +6,13 @@ import { useState } from "react";
 import { PhoneFrame } from "@/components/site/phone-frame";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { screenTabs } from "@/content/features";
+import { getContent } from "@/content";
+import { dirOf, type Locale } from "@/lib/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function ScreenshotsTabs() {
+export function ScreenshotsTabs({ locale }: { locale: Locale }) {
+  const { screenTabs, ui } = getContent(locale);
   const [active, setActive] = useState<string>(screenTabs[0].id);
   const current = screenTabs.find((t) => t.id === active) ?? screenTabs[0];
 
@@ -18,10 +20,10 @@ export function ScreenshotsTabs() {
     <section aria-labelledby="screens-title" className="overflow-hidden py-14 md:py-20">
       <div className="container-page grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div className="min-w-0">
-          <SectionHeading id="screens-title" title="شاشات واضحة، بالعربية من أولها" />
-          <Tabs value={active} onValueChange={setActive} dir="rtl" className="mt-8 gap-6">
+          <SectionHeading id="screens-title" title={ui.screens.title} lead={ui.screensInArabic || undefined} />
+          <Tabs value={active} onValueChange={setActive} dir={dirOf(locale)} className="mt-8 gap-6">
             <TabsList
-              aria-label="شاشات التطبيق"
+              aria-label={ui.screens.aria}
               className="h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl border bg-card p-1 [scrollbar-width:none]"
             >
               {screenTabs.map((tab) => (

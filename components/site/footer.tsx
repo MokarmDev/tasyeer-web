@@ -3,26 +3,27 @@ import Link from "next/link";
 
 import { WhatsAppIcon } from "@/components/site/icons";
 import { Logo } from "@/components/site/logo";
-import { nav, site } from "@/content/site";
+import { getContent } from "@/content";
+import { localePath, type Locale } from "@/lib/i18n";
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const { nav, site, ui } = getContent(locale);
+  const t = ui.footer;
+  const other: Locale = locale === "ar" ? "en" : "ar";
+
   return (
     <footer className="mt-24 border-t bg-card">
       <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
-          <Logo className="h-11" />
-          <p className="mt-4 text-muted-foreground">
-            تطبيق عربي لإدارة المغاسل الصغيرة، يعمل بدون إنترنت، وبياناتك تبقى على جوالك.
-          </p>
-          <p className="mt-3 text-sm text-muted-foreground">
-            هذا الموقع بلا إحصاءات ولا ملفات تعريف ارتباط (كوكيز).
-          </p>
+          <Logo locale={locale} className="h-11" />
+          <p className="mt-4 text-muted-foreground">{t.about}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{t.noCookies}</p>
         </div>
 
-        <nav aria-label="روابط التذييل">
-          <h2 className="text-sm font-medium text-foreground">الموقع</h2>
+        <nav aria-label={t.navAria}>
+          <h2 className="text-sm font-medium text-foreground">{t.site}</h2>
           <ul className="mt-3 space-y-1">
-            {[...nav, { href: "/terms/", label: "شروط الاستخدام" }].map((item) => (
+            {[...nav, { href: localePath(locale, "/terms/"), label: ui.terms }].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -32,11 +33,21 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={localePath(other, "/")}
+                hrefLang={other}
+                lang={other}
+                className="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-primary"
+              >
+                {ui.switchLanguage.label}
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <div>
-          <h2 className="text-sm font-medium text-foreground">تواصل معنا</h2>
+          <h2 className="text-sm font-medium text-foreground">{ui.contactUs}</h2>
           <ul className="mt-3 space-y-1">
             <li>
               <a
@@ -46,7 +57,7 @@ export function Footer() {
                 className="inline-flex min-h-9 items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
               >
                 <WhatsAppIcon className="size-4" />
-                واتساب
+                {ui.whatsapp}
               </a>
             </li>
             <li>
@@ -64,7 +75,7 @@ export function Footer() {
       <div className="border-t">
         <div className="container-page flex flex-col gap-1 pt-5 pb-24 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <span className="ltr-iso">2026</span> {site.name}. جميع الحقوق محفوظة. تطوير{" "}
+            © <span className="ltr-iso">2026</span> {site.name}. {t.rights}{" "}
             <a
               href={site.developer.href}
               target="_blank"
@@ -74,7 +85,9 @@ export function Footer() {
               {site.developer.name}
             </a>
           </p>
-          <p>مجاني في الإصدار الأول. {site.playStatus}.</p>
+          <p>
+            {t.free} {site.playStatus}.
+          </p>
         </div>
       </div>
     </footer>

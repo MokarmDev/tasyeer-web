@@ -4,11 +4,12 @@ import { WhatsAppIcon } from "@/components/site/icons";
 import { PlayBadge } from "@/components/site/play-badge";
 import { Reveal } from "@/components/site/reveal";
 import { Button } from "@/components/ui/button";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
+import type { Locale } from "@/lib/i18n";
 
-const notifyText = encodeURIComponent("السلام عليكم، أريد أن أعرف عند صدور تطبيق تسيير.");
-
-export function Cta() {
+export function Cta({ locale }: { locale: Locale }) {
+  const { site, ui } = getContent(locale);
+  const notifyText = encodeURIComponent(ui.cta.whatsappText);
   return (
     <section aria-labelledby="cta-title" className="container-page pt-8 pb-8">
       <Reveal className="relative flex flex-col items-center overflow-hidden rounded-2xl border bg-card px-6 py-14 text-center md:py-20">
@@ -24,14 +25,14 @@ export function Cta() {
           {site.tagline}
         </h2>
         <p className="relative mt-3 max-w-lg text-lg text-muted-foreground">
-          تسيير مجاني في الإصدار الأول، وسيصدر قريبًا على Google Play. اترك لنا رسالة لنخبرك عند صدوره.
+          {ui.cta.lead}
         </p>
         <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
-          <PlayBadge />
+          <PlayBadge locale={locale} />
           <Button asChild size="lg" variant="outline" className="h-14 bg-card px-6">
             <a href={`${site.whatsapp.href}?text=${notifyText}`} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="size-5 text-whatsapp" />
-              أخبرني عند الإصدار
+              {ui.contactUs}
             </a>
           </Button>
         </div>

@@ -9,7 +9,7 @@ export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** A plain play triangle for the "coming to Google Play" badge. */
+/** A plain play triangle for the Google Play badge. */
 export function PlayIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>

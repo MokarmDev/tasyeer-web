@@ -3,6 +3,7 @@ import {
   ChartColumn,
   Coins,
   DatabaseBackup,
+  Languages,
   ReceiptText,
   Shirt,
   UserCog,
@@ -12,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { FeatureIcon as FeatureIconName } from "@/content/features";
+import type { FeatureIcon as FeatureIconName } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 const icons: Record<FeatureIconName, LucideIcon> = {
@@ -26,6 +27,7 @@ const icons: Record<FeatureIconName, LucideIcon> = {
   notify: Bell,
   backup: DatabaseBackup,
   currency: Coins,
+  language: Languages,
 };
 
 export function FeatureIcon({ name, className }: { name: FeatureIconName; className?: string }) {

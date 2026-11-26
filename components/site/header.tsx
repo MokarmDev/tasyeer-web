@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Languages, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,17 +9,36 @@ import { Logo } from "@/components/site/logo";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { nav } from "@/content/site";
+import { getContent } from "@/content";
+import { basePath, localePath, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+function isActive(pathname: string, href: string, home: string) {
+  if (href === home) return pathname === home || pathname === home.replace(/\/$/, "");
   return pathname.startsWith(href.replace(/\/$/, ""));
 }
 
-export function Header() {
+/** Link to the same page in the other language. */
+function LanguageSwitch({ locale, pathname, className }: { locale: Locale; pathname: string; className?: string }) {
+  const { ui } = getContent(locale);
+  const other: Locale = locale === "ar" ? "en" : "ar";
+  return (
+    <Button asChild variant="ghost" className={className}>
+      <Link href={localePath(other, basePath(pathname))} hrefLang={other} lang={other} aria-label={ui.switchLanguage.aria}>
+        <Languages className="size-5" aria-hidden />
+        <span>{ui.switchLanguage.label}</span>
+      </Link>
+    </Button>
+  );
+}
+
+export function Header({ locale }: { locale: Locale }) {
+  const { nav, ui } = getContent(locale);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const home = localePath(locale, "/");
+  const support = localePath(locale, "/support/");
+  const terms = localePath(locale, "/terms/");
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
@@ -27,15 +46,15 @@ export function Header() {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
-        تخطَّ إلى المحتوى
+        {ui.skipToContent}
       </a>
       <div className="container-page flex h-16 items-center gap-4">
-        <Logo className="h-9" />
+        <Logo locale={locale} className="h-9" />
 
-        <nav aria-label="الرئيسية" className="ms-6 hidden lg:block">
+        <nav aria-label={ui.mainNav} className="ms-6 hidden lg:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item.href, home);
               return (
                 <li key={item.href}>
                   <Link
@@ -55,25 +74,29 @@ export function Header() {
         </nav>
 
         <div className="ms-auto flex items-center gap-1">
-          <ThemeToggle />
+          <LanguageSwitch locale={locale} pathname={pathname} className="hidden px-3 sm:inline-flex" />
+          <ThemeToggle locale={locale} />
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/support/">تواصل معنا</Link>
+            <Link href={support}>{ui.contactUs}</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="فتح القائمة">
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label={ui.openMenu}>
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[85vw] max-w-sm overscroll-contain bg-background p-0">
+            <SheetContent
+              side={locale === "ar" ? "right" : "left"}
+              className="w-[85vw] max-w-sm overscroll-contain bg-background p-0"
+            >
               <SheetHeader className="border-b px-5 py-4">
-                <SheetTitle className="text-start text-base">القائمة</SheetTitle>
-                <SheetDescription className="sr-only">روابط صفحات الموقع</SheetDescription>
+                <SheetTitle className="text-start text-base">{ui.menu}</SheetTitle>
+                <SheetDescription className="sr-only">{ui.menuDescription}</SheetDescription>
               </SheetHeader>
-              <nav aria-label="القائمة على الجوال" className="px-3">
+              <nav aria-label={ui.mobileNav} className="px-3">
                 <ul className="flex flex-col">
                   {nav.map((item) => {
-                    const active = isActive(pathname, item.href);
+                    const active = isActive(pathname, item.href, home);
                     return (
                       <li key={item.href}>
                         <Link
@@ -92,19 +115,20 @@ export function Header() {
                   })}
                   <li>
                     <Link
-                      href="/terms/"
+                      href={terms}
                       onClick={() => setOpen(false)}
                       className="flex min-h-12 items-center rounded-lg px-3 text-lg transition-colors hover:bg-accent"
                     >
-                      شروط الاستخدام
+                      {ui.terms}
                     </Link>
                   </li>
                 </ul>
               </nav>
-              <div className="mt-auto border-t p-5">
+              <div className="mt-auto space-y-2 border-t p-5">
+                <LanguageSwitch locale={locale} pathname={pathname} className="h-12 w-full border text-base" />
                 <Button asChild size="lg" className="w-full">
-                  <Link href="/support/" onClick={() => setOpen(false)}>
-                    تواصل معنا
+                  <Link href={support} onClick={() => setOpen(false)}>
+                    {ui.contactUs}
                   </Link>
                 </Button>
               </div>

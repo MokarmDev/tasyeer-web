@@ -63,9 +63,9 @@
 
 ## About
 
-Tasyeer (تسيير) is a Flutter app, Android first, for small and mid-size laundries in Yemen and Saudi Arabia. It handles orders and items with storage locations, PDF invoices, multiple payments and receivables, expenses, reports, local users with PINs, reminders, and backups to the phone or Google Drive. It is free in the first release and is **coming soon to Google Play**.
+Tasyeer (تسيير) is a Flutter app, Android first, for small and mid-size laundries in Yemen and Saudi Arabia. It handles orders and items with storage locations, PDF invoices, multiple payments and receivables, expenses, reports, local users with PINs, reminders, and backups to the phone or Google Drive. It is free in the first release and is **available on [Google Play](https://play.google.com/store/apps/details?id=com.tasyeer.laundry)**.
 
-This repository holds the product's website. The site explains the features, walks owners through using the app, publishes the privacy policy, and offers support. It is **Arabic only and fully RTL**, and it ships as a **static site** with no server, cookies or analytics.
+This repository holds the product's website. The site explains the features, walks owners through using the app, publishes the privacy policy, and offers support. It is **Arabic first (RTL, at the root URLs) with an English version (LTR) under `/en/`**, and it ships as a **static site** with no server, cookies or analytics.
 
 ## Pages
 
@@ -128,16 +128,17 @@ The WhatsApp number, support email, store status and legal dates live in [`conte
 
 ```text
 app/
-  layout.tsx              <html lang="ar" dir="rtl">, font, theme, header and footer
-  (site)/                 page.tsx, features/, guide/, privacy/, support/, terms/
-  not-found.tsx           404
+  (ar)/                   Arabic root layout (<html lang="ar" dir="rtl">) and routes
+  (en)/                   English root layout (<html lang="en" dir="ltr">) and routes under en/
+  global-not-found.tsx    bilingual 404
   sitemap.ts, robots.ts   generated as static files
   opengraph-image.png     social preview (from scripts/make-og.mjs)
 components/
   ui/                     shadcn primitives
   site/                   header, footer, phone-frame, theme-toggle, whatsapp-fab, contact-form, tag…
   sections/               home page sections
-content/                  all copy: site, features, faq, guide, privacy, terms
+content/                  all copy: site, features, faq, guide, privacy, terms (Arabic), ui.ts (interface copy)
+content/en/               the English copy, same file names
 lib/                      cn(), page metadata helper, date formatting
 public/brand, public/screens   logos and app screenshots (webp)
 scripts/                  asset preparation and OG image
@@ -150,9 +151,9 @@ docs/                     reference patterns and README images
 All copy lives in `content/*.ts`, never inside components. Every claim must match the product:
 
 - the PRD and the code of the Tasyeer app,
-- the app's own strings (`assets/translations/ar.json`). `content/guide.ts` and the app part of `content/privacy.ts` are generated from the `guide_*` and `privacy_*` keys, so the site says exactly what the app says.
+- the app's own strings (`assets/translations/ar.json` and `en.json`). `content/{,en/}guide.ts` and `content/{,en/}privacy-app.ts` are generated from the `guide_*` and `privacy_*` keys, so the site says exactly what the app says.
 
-No invented features, prices, store availability or legal commitments. The first release is free, and the call to action stays «قريبًا على Google Play» until the app is published.
+No invented features, prices, store availability or legal commitments. The first release is free, and the call to action links to the Google Play listing (`site.playStore`).
 
 **RTL conventions:** use logical utilities (`ms-`, `pe-`, `start-`, `end-`, `text-start`), never `left`/`right`. Wrap numbers, codes and Latin words in `.ltr-iso` or `<bdi>`. Never split Arabic text into letters for animation, because it breaks letter joining.
 
@@ -222,7 +223,7 @@ The project ships Claude Code skills in `.claude/skills` for design review: `tas
 | Formspree endpoint | ⏳ Pending |
 | Thmanyah font | ⏳ Waiting on web-license confirmation; IBM Plex Sans Arabic until then |
 | Terms of use | 📝 Draft, pending legal review |
-| Google Play link | ⏳ After the app is published |
+| Google Play link | ✅ `content/site.ts` → `playStore` |
 
 ## License
 

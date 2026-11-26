@@ -2,12 +2,14 @@
 // relied on. Only facts from the PRD are stated; no legal commitments are
 // invented. Gaps are listed in `termsMissing` and shown on the page.
 
-export const termsSections = [
+import type { TermsSection } from "./types";
+
+export const termsSections: readonly TermsSection[] = [
   {
     title: "ما هو تسيير",
     body: [
       "تسيير تطبيق لإدارة المغاسل الصغيرة: الطلبات والفواتير والدفعات والمصروفات والتقارير. يعمل على جوالك، وبياناته محفوظة على الجهاز نفسه.",
-      "الأرقام والتقارير في التطبيق مبنية على ما تسجله أنت. «صافي التدفق النقدي المسجل» ليس ربحًا محاسبيًا.",
+      "الأرقام والتقارير في التطبيق مبنية على ما تسجله أنت. «الباقي معك» ليس ربحًا صافيًا.",
     ],
   },
   {

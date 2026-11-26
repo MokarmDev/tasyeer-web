@@ -2,16 +2,18 @@ import { Check, ShieldCheck, UserRound } from "lucide-react";
 
 import { RevealGroup, RevealItem } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
-import { audiences } from "@/content/features";
+import { getContent } from "@/content";
+import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-export function Audience() {
+export function Audience({ locale }: { locale: Locale }) {
+  const { audiences, ui } = getContent(locale);
   return (
     <section aria-labelledby="audience-title" className="container-page py-14 md:py-20">
       <SectionHeading
         id="audience-title"
-        title="جهاز واحد في المغسلة، ولكل شخص دوره"
-        lead="المالك وموظفوه على الجهاز نفسه، وكل واحد يدخل برمز PIN خاص به."
+        title={ui.audience.title}
+        lead={ui.audience.lead}
       />
       <RevealGroup className="mt-10 grid gap-4 md:grid-cols-2">
         {audiences.map((a, i) => {

@@ -1,31 +1,35 @@
 import { TriangleAlert } from "lucide-react";
 
 import { PageHero } from "@/components/site/section-heading";
-import { site } from "@/content/site";
-import { termsMissing, termsSections } from "@/content/terms";
+import { getContent } from "@/content";
 import { formatDate } from "@/lib/format";
+import type { Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "شروط الاستخدام (مسودة)",
-  description:
-    "مسودة شروط استخدام تطبيق تسيير.",
-  path: "/terms/",
-  noindex: true,
-});
+export function termsMetadata(locale: Locale) {
+  const { ui } = getContent(locale);
+  return pageMetadata({
+    locale,
+    title: ui.termsPage.metaTitle,
+    description: ui.termsPage.metaDescription,
+    path: "/terms/",
+    noindex: true,
+  });
+}
 
-export default function TermsPage() {
+export function TermsPage({ locale }: { locale: Locale }) {
+  const { site, termsMissing, termsSections, ui } = getContent(locale);
+  const t = ui.termsPage;
+
   return (
     <>
-      <PageHero tag="مسودة" title="شروط الاستخدام" lead="نسخة أولية مختصرة، بلغة واضحة. ستُراجع قبل صدور التطبيق." />
+      <PageHero tag={t.tag} title={t.title} lead={t.lead} />
       <div className="container-page max-w-3xl py-14 md:py-20">
         <div role="note" className="flex gap-3 rounded-xl border border-warning/50 bg-warning/10 p-5">
           <TriangleAlert className="mt-1 size-5 shrink-0 text-warning" aria-hidden />
           <div>
-            <p className="font-bold">هذه مسودة وليست الشروط النهائية.</p>
-            <p className="mt-1 text-muted-foreground">
-              تنقصها البنود التالية، وستضاف بعد المراجعة:
-            </p>
+            <p className="font-bold">{t.draftNote}</p>
+            <p className="mt-1 text-muted-foreground">{t.missing}</p>
             <ul className="mt-2 list-disc space-y-1 ps-5 text-muted-foreground">
               {termsMissing.map((m) => (
                 <li key={m}>{m}</li>
@@ -35,7 +39,7 @@ export default function TermsPage() {
         </div>
 
         <p className="mt-8 text-sm text-muted-foreground">
-          تاريخ المسودة: <time dateTime={site.termsUpdated}>{formatDate(site.termsUpdated)}</time>
+          {t.date} <time dateTime={site.termsUpdated}>{formatDate(site.termsUpdated, locale)}</time>
         </p>
 
         <div className="mt-6 space-y-10">

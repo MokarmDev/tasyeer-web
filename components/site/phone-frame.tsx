@@ -1,18 +1,13 @@
 import Image from "next/image";
 
+import type { Screen } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 /** Screens are 1080x2240 captures (status bar cropped) scaled to 720 wide. */
 const SCREEN_W = 720;
 const SCREEN_H = 1493;
 
-export type Screen = {
-  /** File name in public/screens without extension. */
-  src: string;
-  /** Optional dark-theme capture, shown when the site is in dark mode. */
-  darkSrc?: string;
-  alt: string;
-};
+export type { Screen } from "@/content/types";
 
 /**
  * A phone drawn in CSS around an app screenshot. The bezel and status strip

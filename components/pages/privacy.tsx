@@ -1,26 +1,34 @@
-import { Bell, CircleCheck, EyeOff, Globe, Lightbulb, Share2, ShieldCheck, Smartphone, type LucideIcon } from "lucide-react";
+import {
+  Bell,
+  CircleCheck,
+  EyeOff,
+  Fingerprint,
+  Globe,
+  Lightbulb,
+  Share2,
+  ShieldCheck,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 
 import { Reveal } from "@/components/site/reveal";
 import { Tag } from "@/components/site/tag";
-import {
-  appPrivacySections,
-  extraPrivacySections,
-  privacyIntro,
-  websitePrivacy,
-  type PrivacyIcon,
-  type PrivacySection,
-} from "@/content/privacy";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
+import type { PrivacyIcon, PrivacySection } from "@/content/types";
 import { formatDate } from "@/lib/format";
+import { localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata({
-  title: "سياسة الخصوصية",
-  description:
-    "بيانات مغسلتك محفوظة على جوالك فقط. تسيير لا يجمع إحصاءات ولا يرسل بياناتك إلينا، والنسخ إلى Google Drive اختياري وفي حسابك أنت.",
-  path: "/privacy/",
-});
+export function privacyMetadata(locale: Locale) {
+  const { ui } = getContent(locale);
+  return pageMetadata({
+    locale,
+    title: ui.privacyPage.metaTitle,
+    description: ui.privacyPage.metaDescription,
+    path: "/privacy/",
+  });
+}
 
 const icons: Record<PrivacyIcon, LucideIcon> = {
   smartphone: Smartphone,
@@ -30,6 +38,7 @@ const icons: Record<PrivacyIcon, LucideIcon> = {
   lightbulb: Lightbulb,
   bell: Bell,
   globe: Globe,
+  fingerprint: Fingerprint,
 };
 
 function Section({ section }: { section: PrivacySection }) {
@@ -62,7 +71,10 @@ function Section({ section }: { section: PrivacySection }) {
   );
 }
 
-export default function PrivacyPage() {
+export function PrivacyPage({ locale }: { locale: Locale }) {
+  const { appPrivacySections, extraPrivacySections, privacyIntro, websitePrivacy, site, ui } = getContent(locale);
+  const t = ui.privacyPage;
+
   return (
     <>
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
@@ -79,14 +91,14 @@ export default function PrivacyPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg opacity-90 md:text-xl">{privacyIntro.intro}</p>
           <p className="mt-6 text-sm opacity-80">
-            آخر تحديث: <time dateTime={site.privacyUpdated}>{formatDate(site.privacyUpdated)}</time>
+            {t.updated} <time dateTime={site.privacyUpdated}>{formatDate(site.privacyUpdated, locale)}</time>
           </p>
         </div>
       </section>
 
       <div className="container-page grid gap-6 py-14 md:py-20 lg:grid-cols-[1fr_20rem] lg:gap-12">
         <div className="min-w-0 space-y-6">
-          <h2 className="sr-only">التطبيق</h2>
+          <h2 className="sr-only">{t.app}</h2>
           {[...appPrivacySections.slice(0, 4), ...extraPrivacySections, appPrivacySections[4]].map((s) => (
             <Section key={s.id} section={s} />
           ))}
@@ -95,25 +107,24 @@ export default function PrivacyPage() {
           </div>
         </div>
 
-        <aside aria-label="ملخص" className="lg:order-none">
+        <aside aria-label={t.summaryAria} className="lg:order-none">
           <div className="sticky top-24 space-y-4 rounded-xl border bg-muted p-6">
-            <h2 className="text-lg font-bold">باختصار</h2>
+            <h2 className="text-lg font-bold">{t.summary}</h2>
             <ul className="space-y-2 text-[0.95rem]">
-              <li>• بياناتك على جوالك، لا عندنا.</li>
-              <li>• لا إحصاءات ولا تتبع، في التطبيق ولا في هذا الموقع.</li>
-              <li>• الإنترنت فقط لـ Google Drive، وإن اخترت ذلك.</li>
-              <li>• ملفات النسخ الاحتياطي غير مشفّرة؛ احفظها بأمان.</li>
+              {t.summaryPoints.map((p) => (
+                <li key={p}>• {p}</li>
+              ))}
             </ul>
             <div className="border-t pt-4">
-              <h2 className="text-base font-bold">أسئلة عن الخصوصية؟</h2>
+              <h2 className="text-base font-bold">{t.questions}</h2>
               <p className="mt-1 text-[0.95rem] text-muted-foreground">
-                راسلنا على{" "}
+                {t.writeTo}{" "}
                 <a href={site.email.href} className="ltr-iso font-medium text-primary underline underline-offset-4">
                   {site.email.address}
                 </a>{" "}
-                أو من{" "}
-                <Link href="/support/" className="font-medium text-primary underline underline-offset-4">
-                  صفحة الدعم
+                {t.orFrom}{" "}
+                <Link href={localePath(locale, "/support/")} className="font-medium text-primary underline underline-offset-4">
+                  {t.supportPage}
                 </Link>
                 .
               </p>

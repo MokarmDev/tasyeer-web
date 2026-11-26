@@ -1,5 +1,5 @@
-import { faqs } from "@/content/faq";
-import { site } from "@/content/site";
+import { getContent } from "@/content";
+import { localePath, type Locale } from "@/lib/i18n";
 
 function JsonLd({ data }: { data: object }) {
   return (
@@ -11,7 +11,8 @@ function JsonLd({ data }: { data: object }) {
   );
 }
 
-export function SoftwareAppJsonLd() {
+export function SoftwareAppJsonLd({ locale }: { locale: Locale }) {
+  const { site } = getContent(locale);
   return (
     <JsonLd
       data={{
@@ -20,11 +21,12 @@ export function SoftwareAppJsonLd() {
         name: site.name,
         alternateName: site.nameLatin,
         description: site.description,
-        url: site.url,
+        url: `${site.url}${localePath(locale, "/")}`,
+        downloadUrl: site.playStore,
         image: `${site.url}/opengraph-image.png`,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Android",
-        inLanguage: "ar",
+        inLanguage: ["ar", "en"],
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "SAR" },
       }}
@@ -32,12 +34,14 @@ export function SoftwareAppJsonLd() {
   );
 }
 
-export function FaqJsonLd() {
+export function FaqJsonLd({ locale }: { locale: Locale }) {
+  const { faqs } = getContent(locale);
   return (
     <JsonLd
       data={{
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        inLanguage: locale,
         mainEntity: faqs.map((f) => ({
           "@type": "Question",
           name: f.q,
