@@ -2,8 +2,10 @@
 // confirms them; `isPlaceholder` lets the UI say so instead of failing quietly.
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tasyeer.example"; // TODO: real domain
-const WHATSAPP = "967770584849"; // digits only, with country code
-const EMAIL = "mokarmdev@gmail.com";
+// WhatsApp Business message link: it opens the chat without showing a number
+// and carries its own pre-filled message, so no `?text=` is added to it.
+const WHATSAPP_LINK = "https://wa.me/message/A6FVPOEPDBALC1";
+const EMAIL = "tasyeer@mokarm.com";
 const FORMSPREE = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT ?? ""; // e.g. https://formspree.io/f/xxxxxxx
 
 export const site = {
@@ -17,9 +19,8 @@ export const site = {
   playStatus: "متوفر على Google Play",
   playStore: "https://play.google.com/store/apps/details?id=com.tasyeer.laundry",
   whatsapp: {
-    number: WHATSAPP,
-    href: `https://wa.me/${WHATSAPP}`,
-    display: "+967 770 584 849",
+    href: WHATSAPP_LINK,
+    display: "wa.me/message/A6FVPOEPDBALC1",
   },
   email: {
     address: EMAIL,

@@ -9,7 +9,6 @@ import type { Locale } from "@/lib/i18n";
 
 export function Cta({ locale }: { locale: Locale }) {
   const { site, ui } = getContent(locale);
-  const notifyText = encodeURIComponent(ui.cta.whatsappText);
   return (
     <section aria-labelledby="cta-title" className="container-page pt-8 pb-8">
       <Reveal className="relative flex flex-col items-center overflow-hidden rounded-2xl border bg-card px-6 py-14 text-center md:py-20">
@@ -30,7 +29,7 @@ export function Cta({ locale }: { locale: Locale }) {
         <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
           <PlayBadge locale={locale} />
           <Button asChild size="lg" variant="outline" className="h-14 bg-card px-6">
-            <a href={`${site.whatsapp.href}?text=${notifyText}`} target="_blank" rel="noopener noreferrer">
+            <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon className="size-5 text-whatsapp" />
               {ui.contactUs}
             </a>
